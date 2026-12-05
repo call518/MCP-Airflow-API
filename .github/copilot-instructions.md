@@ -14,7 +14,9 @@
 ```python
 transport_type = args.transport_type or os.getenv("FASTMCP_TYPE", "stdio")
 if transport_type == "streamable-http":
-    mcp.run(transport="streamable-http", host=host, port=port)  # Docker mode
+    mcp.run(
+        transport="streamable-http", host=host, port=port, stateless_http=True
+    )  # Docker mode, no MCP session
 else:
     mcp.run(transport='stdio')  # Local mode
 ```

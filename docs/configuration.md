@@ -38,6 +38,14 @@ uv run mcp-airflow-api \
 The equivalent variables are `FASTMCP_TYPE`, `FASTMCP_HOST`, and
 `FASTMCP_PORT`.
 
+Streamable HTTP runs in stateless mode: the server issues no
+`Mcp-Session-Id`, accepts each POST on its own, and ignores a session ID left
+over from before a server restart. `GET` and `DELETE` on `/mcp` return 405.
+Features that need a session are unavailable over HTTP: server-to-client
+requests (sampling, elicitation, roots), standalone notifications such as
+`list_changed`, and resuming a dropped stream. This server's tools use none of
+them.
+
 ## Bearer authentication
 
 Enable authentication before exposing Streamable HTTP outside localhost:
