@@ -4,6 +4,13 @@ Generated from Git history by `python scripts/generate_changelog.py`.
 Each release lists its non-merge commits, newest first, except commits
 that change only CHANGELOG.md; dates are tag dates in UTC.
 
+## [3.8.5](https://github.com/call518/MCP-Airflow-API/compare/3.8.4...3.8.5) - 2026-12-11
+
+- chore(release): add CHANGELOG.md generated from release tags ([85ff0ad](https://github.com/call518/MCP-Airflow-API/commit/85ff0adf397b0c70e5c94e20490b72a3a219028c))
+- chore(release): list commits newest first with UTC author dates ([cbb6651](https://github.com/call518/MCP-Airflow-API/commit/cbb66511952d7da1a1319950e62e7253c9afc0eb))
+- ci(deps): bump astral-sh/setup-uv from 10.4.0 to 10.4.2 ([5c55301](https://github.com/call518/MCP-Airflow-API/commit/5c55301a328975437069e395d48bd753a60d7e4d))
+- build(deps): bump filelock from 4.2.1 to 4.3.0 ([2bfc445](https://github.com/call518/MCP-Airflow-API/commit/2bfc445197fed1ce704dfe6ea1a2ebf7d570a564))
+
 ## [3.8.4](https://github.com/call518/MCP-Airflow-API/compare/3.8.3...3.8.4) - 2026-12-05
 
 - fix: run Streamable HTTP transport in stateless mode ([4f2e5ab](https://github.com/call518/MCP-Airflow-API/commit/4f2e5ab99e1ff112a59dd78402246dc767ff0a50))
