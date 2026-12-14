@@ -1,7 +1,6 @@
 """
 Airflow API v2 (3.0+) MCP tools.
-Imports common tools and adds v2-specific asset management tools.
-Total: 55 registered tools (53 common + 2 v2-exclusive).
+Imports common tools and adds v2-specific asset query tools.
 """
 
 from typing import Any, Dict, Optional
@@ -11,8 +10,8 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-def register_tools(mcp):
-    """Register v2 tools: common tools + v2-exclusive asset tools."""
+def register_tools(mcp, *, allow_modify: bool = False) -> None:
+    """Register shared tools for v2 and the v2-exclusive asset query tools."""
     
     logger.info("Initializing MCP server for Airflow API v2")
     logger.info("Loading Airflow API v2 tools (Airflow 3.0+)")
@@ -20,8 +19,7 @@ def register_tools(mcp):
     # Set the global request function to v2
     common_tools.airflow_request = airflow_request_v2
     
-    # Register all 53 common tools (includes unsupported v1-only operations)
-    common_tools.register_common_tools(mcp)
+    common_tools.register_common_tools(mcp, allow_modify=allow_modify)
     
     # Add V2-exclusive tools (2 tools)
     @mcp.tool()
@@ -99,7 +97,3 @@ def register_tools(mcp):
             "api_version": "v2",
             "feature": "asset_events"
         }
-
-    logger.info(
-        "Registered all Airflow API v2 tools (53 common + 2 asset tools = 55 tools)"
-    )

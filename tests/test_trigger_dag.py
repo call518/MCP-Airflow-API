@@ -24,6 +24,7 @@ def anyio_backend():
 )
 async def test_trigger_dag_body_and_date(monkeypatch, version, body, date_key):
     monkeypatch.setenv("AIRFLOW_API_VERSION", version)
+    monkeypatch.setenv("ALLOW_MODIFY_OPERATIONS", "true")
     server = create_mcp_server()
     response = Mock()
     response.json.return_value = {

@@ -1,5 +1,7 @@
 # AGENTS.md
 
+When changing `.env.example`, sync missing settings and their associated comments to the local `.env` in the same section and relative order, copy the template comments verbatim, preserve existing values, and keep `.env` untracked.
+
 ## Maintain the MCP server instructions
 
 `src/mcp_airflow_api/server_instructions.md` is sent to every client in the

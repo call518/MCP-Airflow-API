@@ -18,6 +18,30 @@ AIRFLOW_API_BASE_URL=http://localhost:8080/api
 Set `AIRFLOW_API_USERNAME` and `AIRFLOW_API_PASSWORD` to an account with only
 the permissions needed by the intended tool calls.
 
+## Read-only mode
+
+The server starts in read-only mode for Airflow API v1 and v2. To register
+`trigger_dag`, `pause_dag`, `unpause_dag`, `create_connection`,
+`update_connection`, and `delete_connection`, set the following on the MCP
+server and restart it:
+
+```dotenv
+ALLOW_MODIFY_OPERATIONS=true
+```
+
+The server accepts `true` case-insensitively and ignores surrounding
+whitespace. An unset, empty, or any other value keeps the tools unavailable,
+including direct calls by name. Airflow still enforces the account's permissions.
+
+- **Docker Compose** loads `.env` from the project directory. After editing
+  it, run `docker compose up -d --force-recreate mcp-server` from that directory.
+- **Local shell** can export the variable before running the MCP server or
+  load the project `.env` with `uv run --env-file .env mcp-airflow-api`.
+- **MCP clients that launch a stdio server** can set the variable in the
+  server entry's `env` configuration. In the Claude Desktop MCPB extension,
+  enable **Allow modification operations**. Restart the local server to apply
+  the change.
+
 ## Transport
 
 stdio is the default and is used by MCPB, `uvx`, and local MCP clients.

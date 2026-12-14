@@ -11,6 +11,10 @@ Examples marked "API v2 Only" or "v1 API only" work only when
 `AIRFLOW_API_VERSION` matches. Replace DAG, task, and run identifiers with
 values from your own cluster.
 
+The `trigger_dag`, `pause_dag`, `unpause_dag`, `create_connection`,
+`update_connection`, and `delete_connection` tools require
+[`ALLOW_MODIFY_OPERATIONS=true`](configuration.md#read-only-mode) at server startup.
+
 ### Basic DAG Operations
 - **list_dags**: "List all DAGs with limit 10 in a table format." → Returns up to 10 DAGs
 - **list_dags**: "List all DAGs a table format." → Returns up to All DAGs (WARN: Need High Tokens)

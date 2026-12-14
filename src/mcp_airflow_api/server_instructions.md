@@ -10,6 +10,7 @@ Reporting results
 - Triggering a DAG creates a queued run; it is not a completed run. Say so, and check the run or task state with a read tool when the outcome matters.
 
 Changing state
+- The server is read-only by default. State-changing tools are registered only when ALLOW_MODIFY_OPERATIONS=true at startup. If they are unavailable, report that limitation.
 - trigger_dag, pause_dag, unpause_dag, create_connection, update_connection, and delete_connection change the cluster. Run them only when the user asks for that change.
 - Confirm delete_connection, and any change applied to several DAGs or connections, with the user before running it. For pattern-based targets ("all test DAGs"), list the matches with a read tool first.
 - Do not repeat passwords, connection secrets, or sensitive variable values in replies unless the user explicitly asks for them.

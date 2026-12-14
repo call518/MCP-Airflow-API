@@ -22,6 +22,7 @@ async def test_tool_documentation(
 ) -> None:
     """Every registered tool and parameter has client-visible documentation."""
     monkeypatch.setenv("AIRFLOW_API_VERSION", api_version)
+    monkeypatch.setenv("ALLOW_MODIFY_OPERATIONS", "true")
     root = Path(__file__).resolve().parents[1]
     documentation = "\n".join(
         (

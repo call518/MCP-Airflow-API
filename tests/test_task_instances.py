@@ -18,6 +18,7 @@ def anyio_backend():
 @pytest.fixture
 async def listing_client(monkeypatch, request):
     monkeypatch.setenv("AIRFLOW_API_VERSION", request.param)
+    monkeypatch.delenv("ALLOW_MODIFY_OPERATIONS", raising=False)
     server = create_mcp_server()
     response = Mock()
     response.json.return_value = {

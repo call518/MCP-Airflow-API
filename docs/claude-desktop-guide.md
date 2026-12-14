@@ -19,6 +19,9 @@ local setup.
 The password field is marked sensitive. The bundle runs locally over stdio and
 does not require `REMOTE_AUTH_ENABLE` or `REMOTE_SECRET_KEY`.
 
+The extension starts in read-only mode. Enable **Allow modification operations**
+in the extension settings and restart Claude Desktop to use state-changing tools.
+
 ## PyPI with uvx
 
 Add this server to the Claude Desktop MCP configuration:
@@ -40,7 +43,9 @@ Add this server to the Claude Desktop MCP configuration:
 }
 ```
 
-Restart Claude Desktop after changing its configuration.
+For this setup or a source checkout, add `"ALLOW_MODIFY_OPERATIONS": "true"`
+to the server entry's `env` object to enable state-changing tools. Restart
+Claude Desktop after changing its configuration.
 
 ## Source checkout
 

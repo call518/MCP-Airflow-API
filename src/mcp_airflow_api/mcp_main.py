@@ -59,8 +59,10 @@ def _build_static_token_auth(secret_key: str) -> Any:
 
 
 def create_mcp_server() -> FastMCP:
-    """Create and configure the MCP server with tools based on API version."""
+    """Register tools for the configured API version and modification mode."""
     api_version = get_api_version()
+    modify_setting = os.getenv("ALLOW_MODIFY_OPERATIONS", "false")
+    allow_modify = modify_setting.strip().lower() == "true"
     
     # Runtime authentication is configured in main() before mcp.run().
     with open(SERVER_INSTRUCTIONS_PATH, encoding="utf-8") as f:
@@ -72,15 +74,19 @@ def create_mcp_server() -> FastMCP:
     if api_version == "v1":
         logger.info("Loading Airflow API v1 tools (Airflow 2.x)")
         from mcp_airflow_api.tools import v1_tools
-        v1_tools.register_tools(mcp_instance)
+        v1_tools.register_tools(mcp_instance, allow_modify=allow_modify)
     elif api_version == "v2":
         logger.info("Loading Airflow API v2 tools (Airflow 3.0+)")
         from mcp_airflow_api.tools import v2_tools
-        v2_tools.register_tools(mcp_instance)
+        v2_tools.register_tools(mcp_instance, allow_modify=allow_modify)
     else:
         raise ValueError(f"Unsupported API version: {api_version}. Use 'v1' or 'v2'")
     
-    logger.info(f"MCP server initialized with API version {api_version}")
+    logger.info(
+        "MCP server initialized with API version %s (%s mode)",
+        api_version,
+        "modification-enabled" if allow_modify else "read-only",
+    )
     return mcp_instance
 
 # Create the MCP server instance

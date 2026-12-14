@@ -1,6 +1,6 @@
 """
 Common tools shared between v1 and v2 APIs.
-Registers 53 tools in both API versions.
+Registers tools shared by both API versions.
 User, permission, role, and dataset operations are supported only in v1.
 """
 
@@ -18,8 +18,8 @@ logger = logging.getLogger(__name__)
 # This will be set by v1_tools.py or v2_tools.py during registration
 airflow_request = None
 
-def register_common_tools(mcp):
-    """Register 53 common tools, including operations supported only in v1."""
+def register_common_tools(mcp, *, allow_modify: bool = False) -> None:
+    """Register shared queries and opt in to tools that change Airflow state."""
     
     if airflow_request is None:
         raise RuntimeError("airflow_request function must be set before registering common tools")
@@ -219,7 +219,6 @@ def register_common_tools(mcp):
             }
         }
 
-    @mcp.tool()
     async def trigger_dag(dag_id: str) -> Dict[str, Any]:
         """
         [Tool Role]: Triggers a new DAG run for a specified Airflow DAG.
@@ -245,7 +244,6 @@ def register_common_tools(mcp):
             "end_date": run.get("end_date")
         }
 
-    @mcp.tool()
     async def pause_dag(dag_id: str) -> Dict[str, Any]:
         """
         [Tool Role]: Pauses the specified Airflow DAG (prevents scheduling new runs).
@@ -264,7 +262,6 @@ def register_common_tools(mcp):
             "is_paused": dag_data.get("is_paused")
         }
 
-    @mcp.tool()
     async def unpause_dag(dag_id: str) -> Dict[str, Any]:
         """
         [Tool Role]: Unpauses the specified Airflow DAG (allows scheduling new runs).
@@ -282,6 +279,11 @@ def register_common_tools(mcp):
             "dag_id": dag_id,
             "is_paused": dag_data.get("is_paused")
         }
+
+    if allow_modify:
+        mcp.tool(trigger_dag)
+        mcp.tool(pause_dag)
+        mcp.tool(unpause_dag)
 
     @mcp.tool()
     async def dag_graph(dag_id: str) -> Dict[str, Any]:
@@ -1061,7 +1063,6 @@ def register_common_tools(mcp):
         resp.raise_for_status()
         return resp.json()
 
-    @mcp.tool()
     async def create_connection(connection_data: Dict[str, Any]) -> Dict[str, Any]:
         """
         [Tool Role]: Creates a new connection.
@@ -1076,7 +1077,6 @@ def register_common_tools(mcp):
         resp.raise_for_status()
         return resp.json()
 
-    @mcp.tool()
     async def update_connection(connection_id: str, connection_data: Dict[str, Any]) -> Dict[str, Any]:
         """
         [Tool Role]: Updates an existing connection.
@@ -1092,7 +1092,6 @@ def register_common_tools(mcp):
         resp.raise_for_status()
         return resp.json()
 
-    @mcp.tool()
     async def delete_connection(connection_id: str) -> Dict[str, Any]:
         """
         [Tool Role]: Deletes a connection.
@@ -1103,6 +1102,11 @@ def register_common_tools(mcp):
         resp = await airflow_request("DELETE", f"/connections/{connection_id}")
         resp.raise_for_status()
         return {"message": f"Connection {connection_id} deleted successfully"}
+
+    if allow_modify:
+        mcp.tool(create_connection)
+        mcp.tool(update_connection)
+        mcp.tool(delete_connection)
 
     # User & Permissions Management (4 tools) - v1 API only
     @mcp.tool()
@@ -1363,5 +1367,3 @@ def register_common_tools(mcp):
         resp = await airflow_request("GET", endpoint)
         resp.raise_for_status()
         return resp.json()
-
-    logger.info("Registered all common tools (53 tools; includes v1-only operations)")

@@ -16,8 +16,8 @@ with `AIRFLOW_API_VERSION`.
 
 - Inspect DAGs, DAG runs, task instances, pools, variables, connections, and
   cluster health.
-- Trigger, pause, and manage supported Airflow resources using the permissions
-  of the configured Airflow account.
+- Start in read-only mode. Opt in to triggering, pausing, and unpausing DAGs
+  and managing connections with `ALLOW_MODIFY_OPERATIONS=true`.
 - Use local stdio or Streamable HTTP transport.
 - Run with Claude Desktop, OpenWebUI, any MCP client, or the optional MCPO
   OpenAPI compatibility proxy.
@@ -27,7 +27,7 @@ Example requests:
 ```text
 Show the currently running DAGs.
 List failed task instances from the last 24 hours.
-Trigger the example_etl DAG with today's processing date.
+Trigger the example_etl DAG.  # Requires ALLOW_MODIFY_OPERATIONS=true
 Show assets updated by data_ingestion.  # Airflow 3.x only
 ```
 
@@ -147,6 +147,7 @@ authentication, OpenAI reasoning models, and troubleshooting.
 | `AIRFLOW_API_BASE_URL` | Yes | API root without `/v1` or `/v2`, such as `http://localhost:8080/api` |
 | `AIRFLOW_API_USERNAME` | Yes | Airflow API user name |
 | `AIRFLOW_API_PASSWORD` | Yes | Airflow API password |
+| `ALLOW_MODIFY_OPERATIONS` | No | Set to `true` to enable tools that change Airflow state. Defaults to `false`. |
 | `MCP_LOG_LEVEL` | No | `DEBUG`, `INFO`, `WARNING`, `ERROR`, or `CRITICAL` |
 | `FASTMCP_TYPE` | No | `stdio` (default) or `streamable-http` |
 | `FASTMCP_HOST` | HTTP only | Bind address; defaults to `127.0.0.1` |
@@ -159,7 +160,8 @@ settings, authentication, and client examples.
 
 ## Safety and security
 
-- The server can change Airflow state when the configured account permits it.
+- State-changing tools require `ALLOW_MODIFY_OPERATIONS=true` at server startup
+  and the corresponding permissions on the configured Airflow account.
   Review tool calls and use a least-privilege Airflow account.
 - Keep `.env` and `mcp-config.json.*.local` files out of Git. Tracked examples
   contain placeholders only.

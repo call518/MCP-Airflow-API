@@ -30,7 +30,8 @@
         "AIRFLOW_API_VERSION": "${user_config.airflow_api_version}",
         "AIRFLOW_API_BASE_URL": "${user_config.airflow_api_base_url}",
         "AIRFLOW_API_USERNAME": "${user_config.airflow_api_username}",
-        "AIRFLOW_API_PASSWORD": "${user_config.airflow_api_password}"
+        "AIRFLOW_API_PASSWORD": "${user_config.airflow_api_password}",
+        "ALLOW_MODIFY_OPERATIONS": "${user_config.allow_modify_operations}"
       }
     }
   },
@@ -60,6 +61,12 @@
       "description": "Stored securely by Claude Desktop",
       "sensitive": true,
       "required": true
+    },
+    "allow_modify_operations": {
+      "type": "boolean",
+      "title": "Allow modification operations",
+      "description": "Enable tools that trigger, pause, or unpause DAGs and create, update, or delete connections.",
+      "default": false
     }
   },
   "compatibility": {
