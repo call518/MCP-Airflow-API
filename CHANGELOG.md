@@ -4,6 +4,11 @@ Generated from Git history by `python scripts/generate_changelog.py`.
 Each release lists its non-merge commits, newest first, except commits
 that change only CHANGELOG.md; dates are tag dates in UTC.
 
+## [3.8.6](https://github.com/call518/MCP-Airflow-API/compare/3.8.5...3.8.6) - 2026-12-14
+
+- feat: default to read-only mode and make Airflow writes opt-in ([cb9fb46](https://github.com/call518/MCP-Airflow-API/commit/cb9fb462eb13c05f847cf3a7b52081384f16bf2c))
+- Fix LICENSE ([df8a0ca](https://github.com/call518/MCP-Airflow-API/commit/df8a0ca6ae5d4f25b7e643562758b977d6cd45d5))
+
 ## [3.8.5](https://github.com/call518/MCP-Airflow-API/compare/3.8.4...3.8.5) - 2026-12-11
 
 - chore(release): add CHANGELOG.md generated from release tags ([85ff0ad](https://github.com/call518/MCP-Airflow-API/commit/85ff0adf397b0c70e5c94e20490b72a3a219028c))
