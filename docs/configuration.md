@@ -42,6 +42,12 @@ including direct calls by name. Airflow still enforces the account's permissions
   enable **Allow modification operations**. Restart the local server to apply
   the change.
 
+With writes enabled and the required Airflow permissions, `unpause_dag`
+can resume scheduling for a DAG. This example from an earlier version
+shows `IS PAUSED` set to `False` for `example_complex`.
+
+![The response shows IS PAUSED as False for example_complex](../img/screenshot-006.png)
+
 ## Transport
 
 stdio is the default and is used by MCPB, `uvx`, and local MCP clients.

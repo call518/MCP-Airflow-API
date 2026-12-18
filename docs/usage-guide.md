@@ -5,6 +5,9 @@ connected MCP client, such as Claude Desktop or OpenWebUI. Tool names before
 each request show which tool the model is expected to call; you do not need to
 name the tool yourself.
 
+The screenshots show responses from an earlier version.
+Tool labels and response formats may differ in your client.
+
 ## Example queries by area
 
 Examples marked "API v2 Only" or "v1 API only" work only when
@@ -20,8 +23,8 @@ The `trigger_dag`, `pause_dag`, `unpause_dag`, `create_connection`,
 - **list_dags**: "List all DAGs a table format." → Returns up to All DAGs (WARN: Need High Tokens)
 - **list_dags**: "Show next page of DAGs." → Use offset for pagination
 - **list_dags**: "List DAGs 21-40." → `list_dags(limit=20, offset=20)`
-- **list_dags**: "Filter DAGs whose ID contains 'tutorial'." → `list_dags(id_contains="etl")`
-- **list_dags**: "Filter DAGs whose display name contains 'tutorial'." → `list_dags(name_contains="daily")`
+- **list_dags**: "Filter DAGs whose ID contains 'tutorial'." → `list_dags(id_contains="tutorial")`
+- **list_dags**: "Filter DAGs whose display name contains 'tutorial'." → `list_dags(name_contains="tutorial")`
 - **get_dags_detailed_batch**: "Get detailed information for all DAGs with execution status." → `get_dags_detailed_batch(fetch_all=True)`
 - **get_dags_detailed_batch**: "Get details for active, unpaused DAGs with recent runs." → `get_dags_detailed_batch(is_active=True, is_paused=False)`
 - **get_dags_detailed_batch**: "Get detailed info for DAGs containing 'example' with run history." → `get_dags_detailed_batch(id_contains="example", limit=50)`
@@ -29,17 +32,36 @@ The `trigger_dag`, `pause_dag`, `unpause_dag`, `create_connection`,
 - **failed_dags**: "Show failed DAGs."
 - **trigger_dag**: "Trigger DAG 'example_complex'."
 - **pause_dag**: "Pause DAG 'example_complex' in a table format."
-- **unpause_dag**: "Unpause DAG 'example_complex' in a table format."
+- **unpause_dag**: "Unpause DAG 'example_complex' in a table format." → [Example with writes enabled](configuration.md#read-only-mode)
+
+#### List DAGs and filter by ID
+
+![The first ten DAGs with schedules, pause status, owners, and tags](../img/screenshot-009.png)
+
+![DAGs whose IDs contain “tutorial”](../img/screenshot-008.png)
+
+#### Find running and failed DAG runs
+
+![One running DAG with its start time and run type](../img/screenshot-007.png)
+
+`failed_dags` returns up to 1,000 recent failed runs. For a question about
+last night, check the timestamps against the requested time zone and date range.
+
+![Two failed DAG runs with start and end times in UTC](../img/screenshot-011.png)
 
 ### Cluster Management & Health
-- **get_health**: "Check Airflow cluster health."
+- **get_health**: "Check Airflow cluster health." → [OpenWebUI example](openwebui-guide.md#check-the-connection)
 - **get_version**: "Get Airflow version information."
+
+![Airflow version, Git commit, and API version](../img/screenshot-001.png)
 
 ### Pool Management
 - **list_pools**: "List all pools."
 - **list_pools**: "Show pool usage statistics."
 - **get_pool**: "Get details for pool 'default_pool'."
 - **get_pool**: "Check pool utilization."
+
+![The default pool has 128 open slots and no queued or running tasks](../img/screenshot-005.png)
 
 ### Variable Management
 - **list_variables**: "List all variables."
@@ -101,6 +123,18 @@ The `trigger_dag`, `pause_dag`, `unpause_dag`, `create_connection`,
 - **dag_task_duration**: "Show task durations for latest run of 'manual__xxxxx'."
 - **dag_calendar**: "Get calendar info for DAG 'example_complex' from last month."
 - **dag_calendar**: "Show DAG schedule for 'example_complex' from this week."
+
+#### Compare the latest runs of DAGs matching “tutorial”
+
+![Latest run status and timestamps for each matching DAG, including DAGs with no recent run](../img/screenshot-000.png)
+
+#### Review the run calendar, durations, and event logs for `example_complex`
+
+![Calendar showing two manual runs and their execution dates](../img/screenshot-002.png)
+
+![Run durations in seconds and counts of completed and failed runs](../img/screenshot-003.png)
+
+![Event log entries with timestamps, event types, task IDs, and run IDs](../img/screenshot-004.png)
 
 ### Asset Management (API v2 Only)
 ```

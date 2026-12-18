@@ -38,6 +38,11 @@ assets, datasets, users, plugins, and providers.
 
 ## Quick Start
 
+![An MCP client connects to a model provider and reaches Airflow through the MCP server, optionally via MCPO](img/MCP-Workflow-of-Quickstart-Tutorial.png)
+
+The target service in the diagram is the Airflow REST API. This server
+supports stdio (Option A) and Streamable HTTP (Option B).
+
 Choose one path. Both require an Airflow account and network access to its API.
 For a test cluster, see
 [Airflow-Docker-Compose](https://github.com/call518/Airflow-Docker-Compose).

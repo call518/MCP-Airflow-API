@@ -56,8 +56,7 @@ Confirm that the model appears in a new chat before adding the MCP connection.
    `http://mcp-server:8000/mcp`.
 2. If MCP Bearer authentication is enabled, configure the same Bearer token on
    the connection. Otherwise choose no authentication.
-3. Enable the connection for a new chat and ask
-   `Use mcp-airflow-api to show the Airflow cluster health.`
+3. [Check the connection](#check-the-connection) in a new chat.
 
 `http://mcp-server:8000/mcp` is the Docker-network URL. A browser or client
 running on the host uses `http://localhost:18002/mcp` instead.
@@ -73,6 +72,14 @@ Run without MCPO:
 ```bash
 docker compose up -d mcp-server open-webui
 ```
+
+## Check the connection
+
+In a new chat, enable the connection you want to test and ask
+`Check Airflow cluster health.` Look for the metadata database and scheduler
+status in the response. The screenshot shows an earlier response.
+
+![Health report for the metadata database and scheduler](../img/screenshot-010.png)
 
 ## OpenAI API type and reasoning models
 
