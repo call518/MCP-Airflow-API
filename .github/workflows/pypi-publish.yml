@@ -59,6 +59,18 @@ jobs:
           path: mcpb-dist/
           if-no-files-found: error
 
+      - name: Generate CHANGELOG.md
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: python scripts/generate_changelog.py "$RELEASE_TAG"
+
+      - name: Upload Changelog
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: changelog
+          path: CHANGELOG.md
+          if-no-files-found: error
+
   publish-to-testpypi:
     name: Publish to TestPyPI
     needs: build
@@ -126,5 +138,11 @@ jobs:
           name: mcpb
           path: mcpb-dist/
 
+      - name: Download Changelog
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: changelog
+          path: changelog/
+
       - name: Publish Release with Commit Messages
-        run: python3 -m scripts.publish_release "$RELEASE_TAG" mcpb-dist/*.mcpb
+        run: python3 -m scripts.publish_release "$RELEASE_TAG" mcpb-dist/*.mcpb changelog/CHANGELOG.md

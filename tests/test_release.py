@@ -8,38 +8,63 @@ from pathlib import Path
 
 import pytest
 
-from scripts.check_release import check_release, release_version
 from scripts import publish_release as publisher
+from scripts.check_release import check_release, project_name, release_version
+
+PROJECT = "mcp-airflow-api"
 
 
-@pytest.mark.parametrize("tag", ["0.0.0", "3.7.0", "10.20.30"])
-def test_release_version(tag: str) -> None:
-    assert release_version(tag) == tag
+@pytest.mark.parametrize(
+    ("tag", "version"),
+    [
+        ("0.0.0", "0.0.0"),
+        ("3.7.0", "3.7.0"),
+        ("10.20.30", "10.20.30"),
+        ("v3.7.0", "3.7.0"),
+        ("3.7.0a1", "3.7.0a1"),
+        ("3.7.0b1", "3.7.0b1"),
+        ("3.7.0rc1", "3.7.0rc1"),
+        ("v3.7.0rc1", "3.7.0rc1"),
+    ],
+)
+def test_release_version(tag: str, version: str) -> None:
+    assert release_version(tag) == version
 
 
 @pytest.mark.parametrize(
     "tag",
-    [
-        "invalid", "3.7", "3.07.0", "3.7.0+local", "v3.7.0",
-        "3.7.0rc1", "3.7.0a1", "3.7.0b1", "3.7.0.1", "3..0",
-    ],
+    ["invalid", "3.7", "3.07.0", "3.7.0+local", "3.7.0.1", "3..0", "3.7.0-rc1"],
 )
 def test_invalid_release_version(tag: str) -> None:
     with pytest.raises(ValueError):
         release_version(tag)
 
 
-def test_artifact_versions(tmp_path: Path) -> None:
-    metadata = b"Name: mcp-airflow-api\nVersion: 3.7.0\n"
+def test_project_name_comes_from_pyproject() -> None:
+    assert project_name() == PROJECT
+
+
+@pytest.mark.parametrize(
+    ("tag", "version", "name"),
+    [
+        ("3.7.0", "3.7.0", PROJECT),
+        ("v3.7.0", "3.7.0", "MCP.Airflow_API"),
+        ("3.7.0rc1", "3.7.0rc1", PROJECT),
+    ],
+)
+def test_artifact_metadata(tmp_path: Path, tag: str, version: str, name: str) -> None:
+    metadata = f"Name: {name}\nVersion: {version}\n".encode()
     with zipfile.ZipFile(tmp_path / "package.whl", "w") as archive:
         archive.writestr("package.dist-info/METADATA", metadata)
     with tarfile.open(tmp_path / "package.tar.gz", "w:gz") as archive:
         info = tarfile.TarInfo("package/PKG-INFO")
         info.size = len(metadata)
         archive.addfile(info, io.BytesIO(metadata))
-    check_release("3.7.0", tmp_path)
-    with pytest.raises(ValueError, match="expected mcp-airflow-api"):
-        check_release("3.7.1", tmp_path)
+    check_release(tag, tmp_path, PROJECT)
+    with pytest.raises(ValueError, match=f"expected {PROJECT} 3.7.1"):
+        check_release("3.7.1", tmp_path, PROJECT)
+    with pytest.raises(ValueError, match=f"expected other-project {version}"):
+        check_release(tag, tmp_path, "other-project")
 
 
 @pytest.mark.parametrize("previous", [None, "3.6.9"])
@@ -101,6 +126,8 @@ def test_publish_release(
     created = []
     asset = tmp_path / "mcp-airflow-api-3.7.0.mcpb"
     asset.write_bytes(b"bundle")
+    changelog = tmp_path / "CHANGELOG.md"
+    changelog.write_text("# Changelog\n", encoding="utf-8")
 
     def command(*args: str) -> str:
         if args[:2] == ("git", "rev-parse"):
@@ -117,11 +144,12 @@ def test_publish_release(
 
     monkeypatch.setattr(publisher, "command", command)
     monkeypatch.setattr(publisher, "release_notes", lambda *args: "notes")
-    publisher.publish_release("call518/MCP-Airflow-API", "3.7.0", [asset])
+    publisher.publish_release("call518/MCP-Airflow-API", "3.7.0", [asset, changelog])
     assert len(created) == (0 if existing else 1)
     if created:
         assert "--prerelease" not in created[0]
         assert str(asset) in created[0]
+        assert str(changelog) in created[0]
 
 
 def test_publish_release_rejects_missing_asset(

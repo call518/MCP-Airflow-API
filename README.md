@@ -219,6 +219,19 @@ scripts/build-mcpb.sh 0.0.0 /tmp/mcp-airflow-api-mcpb-check
 unzip -l /tmp/mcp-airflow-api-mcpb-check/mcp-airflow-api-0.0.0.mcpb
 ```
 
+### Publishing a release
+
+From the release commit, replace `X.Y.Z` with the release version and push the
+annotated tag to GitHub.
+
+```bash
+git tag -a X.Y.Z -m X.Y.Z && git push origin X.Y.Z
+```
+
+The tag workflow generates `CHANGELOG.md` from Git history before publishing
+packages and attaches it alongside the Claude Desktop bundle in the GitHub
+Release. The generated changelog is ignored by Git.
+
 ## License
 
 [MIT](LICENSE)

@@ -20,3 +20,6 @@ wheels/
 !.env.example
 mcp-config.json.*.local
 *.swp
+
+# Generated for each GitHub Release
+/CHANGELOG.md
