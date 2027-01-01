@@ -41,9 +41,10 @@ assets, datasets, users, plugins, and providers.
 ![An MCP client connects to a model provider and reaches Airflow through the MCP server, optionally via MCPO](img/MCP-Workflow-of-Quickstart-Tutorial.png)
 
 The target service in the diagram is the Airflow REST API. This server
-supports stdio (Option A) and Streamable HTTP (Option B).
+supports stdio (Claude Desktop and Claude Code CLI) and Streamable HTTP
+(OpenWebUI).
 
-Choose one path. Both require an Airflow account and network access to its API.
+Choose one path. Each requires an Airflow account and network access to its API.
 For a test cluster, see
 [Airflow-Docker-Compose](https://github.com/call518/Airflow-Docker-Compose).
 
@@ -133,6 +134,40 @@ These steps apply to both the direct MCP connection and MCPO.
 
 See the [OpenWebUI guide](docs/openwebui-guide.md) for MCPO setup,
 authentication, OpenAI reasoning models, and troubleshooting.
+
+### Claude Code CLI with uvx
+
+With Claude Code (`claude`) and uv (`uvx`) installed, run this command from the
+project directory where you use Claude Code. The `local` scope registers the
+server for your account in that project only. Replace the API base URL and user
+name with your own values. Use `v1` for Airflow 2.x or `v2` for Airflow 3.x, and
+leave `/v1` or `/v2` off the base URL.
+
+```bash
+claude mcp add \
+  --env AIRFLOW_API_VERSION=v1 \
+  --env AIRFLOW_API_BASE_URL=http://localhost:8080/api \
+  --env AIRFLOW_API_USERNAME=your-airflow-user \
+  --env 'AIRFLOW_API_PASSWORD=${AIRFLOW_API_PASSWORD}' \
+  --scope local --transport stdio mcp-airflow-api \
+  -- uvx --python 3.12 mcp-airflow-api --type stdio
+```
+
+Start Claude Code from the same directory with `AIRFLOW_API_PASSWORD` in its
+environment. For example, this Bash snippet prompts for it without echoing it
+or saving the password in the MCP configuration.
+
+```bash
+IFS= read -rs -p 'Airflow API password: ' AIRFLOW_API_PASSWORD
+printf '\n'
+AIRFLOW_API_PASSWORD="$AIRFLOW_API_PASSWORD" claude
+```
+
+In Claude Code, run `/mcp` to check that `mcp-airflow-api` is connected, then
+ask `List the first 5 DAGs in my Airflow cluster.`
+
+See the [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp)
+for registration scopes and connection status.
 
 ### Other installation methods
 
